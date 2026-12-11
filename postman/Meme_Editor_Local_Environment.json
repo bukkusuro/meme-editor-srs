@@ -1,0 +1,25 @@
+{
+  "id": "4ee95166-17dc-43f3-a38d-5cb13c920072",
+  "name": "Meme Editor — Local Mock",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:3011",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "project_id",
+      "value": "12",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "font_id",
+      "value": "1",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

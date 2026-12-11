@@ -1,0 +1,1521 @@
+{
+  "info": {
+    "name": "Редактор мемов — API проектов",
+    "description": "Лабораторная № 6, вариант 72. Учебный API для проверок Postman на сохранённых Examples. Все записи вымышлены.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Проекты мемов",
+      "item": [
+        {
+          "name": "Получить проекты без изображения",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "List blank projects - 200"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects?has_image=false",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects"
+              ],
+              "query": [
+                {
+                  "key": "has_image",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "List blank projects - 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects?has_image=false",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects"
+                  ],
+                  "query": [
+                    {
+                      "key": "has_image",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"items\": [\n    {\n      \"project_id\": 12,\n      \"name\": \"Пустой холст\",\n      \"canvas_width\": 1200,\n      \"canvas_height\": 1200,\n      \"background_color\": \"#ffffff\",\n      \"image_id\": null,\n      \"created_at\": \"2026-12-11T09:00:00Z\",\n      \"updated_at\": \"2026-12-11T09:00:00Z\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Список содержит проект без фонового изображения\", function () {",
+                  "  pm.expect(body.items).to.be.an('array').with.lengthOf(1);",
+                  "  pm.expect(body.items[0].project_id).to.equal(12);",
+                  "  pm.expect(body.items[0].image_id).to.equal(null);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Пустой список проектов с изображением",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "List image projects empty - 200"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects?has_image=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects"
+              ],
+              "query": [
+                {
+                  "key": "has_image",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "List image projects empty - 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects?has_image=true",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects"
+                  ],
+                  "query": [
+                    {
+                      "key": "has_image",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"items\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Пустая выборка возвращается массивом\", function () {",
+                  "  pm.expect(body.items).to.be.an('array').that.is.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать проект и сохранить его ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Create project - 201"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Пустой холст\",\n  \"canvas_width\": 1200,\n  \"canvas_height\": 1200,\n  \"background_color\": \"#ffffff\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Create project - 201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Пустой холст\",\n  \"canvas_width\": 1200,\n  \"canvas_height\": 1200,\n  \"background_color\": \"#ffffff\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "/api/v1/projects/12"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"project_id\": 12,\n  \"name\": \"Пустой холст\",\n  \"canvas_width\": 1200,\n  \"canvas_height\": 1200,\n  \"background_color\": \"#ffffff\",\n  \"image_id\": null,\n  \"created_at\": \"2026-12-11T09:00:00Z\",\n  \"updated_at\": \"2026-12-11T09:00:00Z\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 201\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Поля проекта и размеры холста\", function () {",
+                  "  pm.expect(body.project_id).to.be.a('number');",
+                  "  pm.expect(body.canvas_width).to.equal(1200);",
+                  "  pm.expect(body.canvas_height).to.equal(1200);",
+                  "  pm.expect(body.image_id).to.equal(null);",
+                  "  pm.expect(Date.parse(body.updated_at)).not.to.be.NaN;",
+                  "  pm.expect(body.name).to.equal('Пустой холст');",
+                  "});",
+                  "pm.test(\"Location и переменная project_id\", function () {",
+                  "  pm.expect(pm.response.headers.get('Location')).to.equal('/api/v1/projects/' + body.project_id);",
+                  "  pm.environment.set('project_id', String(body.project_id));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Отклонить холст нулевой ширины",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Create project invalid width - 400"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Пустой холст\",\n  \"canvas_width\": 0,\n  \"canvas_height\": 1200,\n  \"background_color\": \"#ffffff\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Create project invalid width - 400",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Пустой холст\",\n  \"canvas_width\": 0,\n  \"canvas_height\": 1200,\n  \"background_color\": \"#ffffff\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Ширина холста должна быть больше нуля\",\n    \"field\": \"canvas_width\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 400\", function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Структура и код ошибки\", function () {",
+                  "  pm.expect(body.error.code).to.equal('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(body.error.field).to.equal('canvas_width');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Получить проект со слоями",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Read project - 200"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects/{{project_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "{{project_id}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Read project - 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects/12",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects",
+                    "12"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"project_id\": 12,\n  \"name\": \"Пустой холст\",\n  \"canvas_width\": 1200,\n  \"canvas_height\": 1200,\n  \"background_color\": \"#ffffff\",\n  \"image_id\": null,\n  \"created_at\": \"2026-12-11T09:00:00Z\",\n  \"updated_at\": \"2026-12-11T09:00:00Z\",\n  \"layers\": [\n    {\n      \"layer_id\": 35,\n      \"project_id\": 12,\n      \"font_id\": 1,\n      \"content\": \"Когда всё получилось\",\n      \"position_x\": 600,\n      \"position_y\": 100,\n      \"font_size\": 64,\n      \"text_color\": \"#ffffff\",\n      \"alignment\": \"center\",\n      \"is_bold\": true,\n      \"stroke_color\": \"#000000\",\n      \"stroke_width\": 3,\n      \"layer_order\": 0\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Поля проекта и размеры холста\", function () {",
+                  "  pm.expect(body.project_id).to.be.a('number');",
+                  "  pm.expect(body.canvas_width).to.equal(1200);",
+                  "  pm.expect(body.canvas_height).to.equal(1200);",
+                  "  pm.expect(body.image_id).to.equal(null);",
+                  "  pm.expect(Date.parse(body.updated_at)).not.to.be.NaN;",
+                  "  pm.expect(body.project_id).to.equal(Number(pm.environment.get('project_id')));",
+                  "});",
+                  "pm.test(\"Слои проекта\", function () {",
+                  "  pm.expect(body.layers).to.be.an('array').with.lengthOf(1);",
+                  "  pm.expect(body.layers[0].project_id).to.equal(body.project_id);",
+                  "  pm.expect(body.layers[0].layer_order).to.equal(0);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Получить отсутствующий проект",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Read missing project - 404"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "9999"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Read missing project - 404",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects",
+                    "9999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"PROJECT_NOT_FOUND\",\n    \"message\": \"Проект не найден\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 404\", function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Структура и код ошибки\", function () {",
+                  "  pm.expect(body.error.code).to.equal('PROJECT_NOT_FOUND');",
+                  "  pm.expect(body.error.message).to.be.a('string').and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Изменить название и фон проекта",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Update project - 200"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects/{{project_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "{{project_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Мем для занятия\",\n  \"background_color\": \"#f4e8d0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Update project - 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects/12",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects",
+                    "12"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Мем для занятия\",\n  \"background_color\": \"#f4e8d0\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"project_id\": 12,\n  \"name\": \"Мем для занятия\",\n  \"canvas_width\": 1200,\n  \"canvas_height\": 1200,\n  \"background_color\": \"#f4e8d0\",\n  \"image_id\": null,\n  \"created_at\": \"2026-12-11T09:00:00Z\",\n  \"updated_at\": \"2026-12-11T09:05:00Z\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Поля проекта и размеры холста\", function () {",
+                  "  pm.expect(body.project_id).to.be.a('number');",
+                  "  pm.expect(body.canvas_width).to.equal(1200);",
+                  "  pm.expect(body.canvas_height).to.equal(1200);",
+                  "  pm.expect(body.image_id).to.equal(null);",
+                  "  pm.expect(Date.parse(body.updated_at)).not.to.be.NaN;",
+                  "  pm.expect(body.project_id).to.equal(Number(pm.environment.get('project_id')));",
+                  "  pm.expect(body.name).to.equal('Мем для занятия');",
+                  "  pm.expect(body.background_color).to.equal('#f4e8d0');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Изменить отсутствующий проект",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Update missing project - 404"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "9999"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Мем для занятия\",\n  \"background_color\": \"#f4e8d0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Update missing project - 404",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects",
+                    "9999"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Мем для занятия\",\n  \"background_color\": \"#f4e8d0\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"PROJECT_NOT_FOUND\",\n    \"message\": \"Проект не найден\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 404\", function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Структура и код ошибки\", function () {",
+                  "  pm.expect(body.error.code).to.equal('PROJECT_NOT_FOUND');",
+                  "  pm.expect(body.error.message).to.be.a('string').and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Текстовые слои",
+      "item": [
+        {
+          "name": "Добавить текстовый слой",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Create text layer - 201"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects/{{project_id}}/layers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "{{project_id}}",
+                "layers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"font_id\": {{font_id}},\n  \"content\": \"Когда всё получилось\",\n  \"position_x\": 600,\n  \"position_y\": 100,\n  \"font_size\": 64,\n  \"text_color\": \"#ffffff\",\n  \"alignment\": \"center\",\n  \"is_bold\": true,\n  \"stroke_color\": \"#000000\",\n  \"stroke_width\": 3,\n  \"layer_order\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Create text layer - 201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects/12/layers",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects",
+                    "12",
+                    "layers"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"font_id\": 1,\n  \"content\": \"Когда всё получилось\",\n  \"position_x\": 600,\n  \"position_y\": 100,\n  \"font_size\": 64,\n  \"text_color\": \"#ffffff\",\n  \"alignment\": \"center\",\n  \"is_bold\": true,\n  \"stroke_color\": \"#000000\",\n  \"stroke_width\": 3,\n  \"layer_order\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"layer_id\": 35,\n  \"project_id\": 12,\n  \"font_id\": 1,\n  \"content\": \"Когда всё получилось\",\n  \"position_x\": 600,\n  \"position_y\": 100,\n  \"font_size\": 64,\n  \"text_color\": \"#ffffff\",\n  \"alignment\": \"center\",\n  \"is_bold\": true,\n  \"stroke_color\": \"#000000\",\n  \"stroke_width\": 3,\n  \"layer_order\": 0\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 201\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Слой связан с нужным проектом и сохраняет оформление\", function () {",
+                  "  pm.expect(body.project_id).to.equal(Number(pm.environment.get('project_id')));",
+                  "  pm.expect(body.layer_id).to.be.a('number');",
+                  "  pm.expect(body.font_id).to.equal(Number(pm.environment.get('font_id')));",
+                  "  pm.expect(body.content).to.equal('Когда всё получилось');",
+                  "  pm.expect(body.layer_order).to.equal(0);",
+                  "  pm.expect(body.font_size).to.equal(64);",
+                  "  pm.expect(body.alignment).to.equal('center');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Отклонить слишком большой шрифт",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Create text layer invalid size - 400"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects/{{project_id}}/layers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "{{project_id}}",
+                "layers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"font_id\": {{font_id}},\n  \"content\": \"Когда всё получилось\",\n  \"position_x\": 600,\n  \"position_y\": 100,\n  \"font_size\": 401,\n  \"text_color\": \"#ffffff\",\n  \"alignment\": \"center\",\n  \"is_bold\": true,\n  \"stroke_color\": \"#000000\",\n  \"stroke_width\": 3,\n  \"layer_order\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Create text layer invalid size - 400",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects/12/layers",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects",
+                    "12",
+                    "layers"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"font_id\": 1,\n  \"content\": \"Когда всё получилось\",\n  \"position_x\": 600,\n  \"position_y\": 100,\n  \"font_size\": 401,\n  \"text_color\": \"#ffffff\",\n  \"alignment\": \"center\",\n  \"is_bold\": true,\n  \"stroke_color\": \"#000000\",\n  \"stroke_width\": 3,\n  \"layer_order\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Размер шрифта должен быть от 8 до 400 пикселей\",\n    \"field\": \"font_size\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 400\", function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Структура и код ошибки\", function () {",
+                  "  pm.expect(body.error.code).to.equal('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.message).to.be.a('string').and.not.empty;",
+                  "  pm.expect(body.error.field).to.equal('font_size');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Удаление проекта",
+      "item": [
+        {
+          "name": "Удалить проект",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Delete project - 204"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects/{{project_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "{{project_id}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete project - 204",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects/12",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects",
+                    "12"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 204\", function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});",
+                  "pm.test(\"Ответ удаления без тела\", function () {",
+                  "  pm.expect(pm.response.text()).to.equal('');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить отсутствующий проект",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Delete missing project - 404"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "projects",
+                "9999"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete missing project - 404",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/projects/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "projects",
+                    "9999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"PROJECT_NOT_FOUND\",\n    \"message\": \"Проект не найден\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 404\", function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Структура и код ошибки\", function () {",
+                  "  pm.expect(body.error.code).to.equal('PROJECT_NOT_FOUND');",
+                  "  pm.expect(body.error.message).to.be.a('string').and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Справочник шрифтов",
+      "item": [
+        {
+          "name": "Получить справочник шрифтов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "List fonts - 200"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/fonts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fonts"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "List fonts - 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/fonts",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "fonts"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"items\": [\n    {\n      \"font_id\": 1,\n      \"name\": \"Impact\"\n    },\n    {\n      \"font_id\": 2,\n      \"name\": \"Arial\"\n    },\n    {\n      \"font_id\": 3,\n      \"name\": \"Georgia\"\n    },\n    {\n      \"font_id\": 4,\n      \"name\": \"Verdana\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Справочник содержит ID и названия шрифтов\", function () {",
+                  "  pm.expect(body.items).to.be.an('array').with.lengthOf(4);",
+                  "  body.items.forEach(function (font) {",
+                  "    pm.expect(font.font_id).to.be.a('number');",
+                  "    pm.expect(font.name).to.be.a('string').and.not.empty;",
+                  "  });",
+                  "  pm.expect(body.items[0].name).to.equal('Impact');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Получить шрифт по ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Read font - 200"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/fonts/{{font_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fonts",
+                "{{font_id}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Read font - 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/fonts/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "fonts",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"font_id\": 1,\n  \"name\": \"Impact\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"ID и название выбранного шрифта\", function () {",
+                  "  pm.expect(body.font_id).to.equal(Number(pm.environment.get('font_id')));",
+                  "  pm.expect(body.name).to.equal('Impact');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Получить неизвестный шрифт",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "Read missing font - 404"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/fonts/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fonts",
+                "9999"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Read missing font - 404",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/fonts/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "fonts",
+                    "9999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"FONT_NOT_FOUND\",\n    \"message\": \"Шрифт не найден\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус HTTP 404\", function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Ответ application/json\", function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Структура и код ошибки\", function () {",
+                  "  pm.expect(body.error.code).to.equal('FONT_NOT_FOUND');",
+                  "  pm.expect(body.error.message).to.be.a('string').and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
